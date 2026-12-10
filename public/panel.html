@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChargerCo — Mi negocio de carga</title>
+<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+<script src="/vendor/leaflet/leaflet.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:#171A20;background:#F7F7F8}
+a{color:#3E6AE1}button,input{font:inherit}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 28px;background:#fff;border-bottom:1px solid #eee;position:sticky;top:0;z-index:5}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:20px;letter-spacing:.3em;text-decoration:none;color:#171A20}
+.main{max-width:1180px;margin:0 auto;padding:32px 24px;display:flex;flex-direction:column;gap:24px}
+h1{margin:0;font-size:30px;font-weight:600}h2{margin:0 0 14px;font-size:18px;font-weight:600}
+.muted{color:#5C5E62}.small{font-size:13px}
+.card{background:#fff;border:1px solid #ECECEE;border-radius:14px;padding:22px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.kpis b{display:block;margin-top:6px;font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:600}
+.btn{height:44px;padding:0 18px;border-radius:6px;border:0;font-weight:600;font-size:14px;cursor:pointer}
+.blue{background:#3E6AE1;color:#fff}.blue:hover{background:#3457B1}.ghost{background:#F2F2F4;color:#171A20}
+.btn:disabled{opacity:.6;cursor:default}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#5C5E62}
+input{height:46px;padding:0 12px;border:0;border-radius:6px;background:#F2F2F4;font-size:16px;color:#171A20}
+input:focus{outline:2px solid #3E6AE1}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:14px 0;border-top:1px solid #F0F0F2}
+.row:first-of-type{border-top:0}
+.grow{flex:1 1 220px;min-width:0}
+.badge{display:inline-block;padding:5px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.ok{background:#E7F5EC;color:#14613B}.busy{background:#E6EDFC;color:#2B4A9E}.bad{background:#FDECEA;color:#9B2C1F}.off{background:#F0F0F2;color:#4A4C50}
+.price{display:flex;align-items:center;gap:8px}.price input{width:120px;height:40px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
+.tbl th{text-align:left;font-weight:500;color:#5C5E62;padding:8px 6px;font-size:13px}.tbl td{padding:12px 6px;border-top:1px solid #F0F0F2}
+.r{text-align:right}.scroll{overflow-x:auto}
+.auth{max-width:420px;margin:64px auto;display:flex;flex-direction:column;gap:14px}
+.tabs{display:flex;gap:6px}.tabs button{flex:1}
+.msg{padding:10px 12px;border-radius:8px;font-size:14px}.msg.e{background:#FDECEA;color:#9B2C1F}.msg.s{background:#E7F5EC;color:#14613B}
+.hide{display:none!important}
+.choose{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.pick{display:block;text-align:left;background:#fff;border:1px solid #ECECEE;border-radius:16px;padding:28px;cursor:pointer;font:inherit;color:#171A20}
+.pick:hover{border-color:#3E6AE1;box-shadow:0 4px 18px rgba(62,106,225,.12)}
+.pick b{display:block;font-size:22px;margin:14px 0 6px}
+#map{height:460px;border-radius:14px;z-index:0}#locMap{height:280px;border-radius:10px;z-index:0}
+.spot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 0;border-top:1px solid #F0F0F2}.spot:first-child{border-top:0}
+.av{width:36px;height:36px;border-radius:50%;object-fit:cover;background:#E6EDFC;color:#2B4A9E;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
+.me{display:flex;align-items:center;gap:10px;background:none;border:0;cursor:pointer;padding:4px 8px;border-radius:8px}.me:hover{background:#F2F2F4}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+select{height:46px;padding:0 10px;border:0;border-radius:6px;background:#F2F2F4;font:inherit;font-size:16px;color:#171A20}
+.bigav{width:96px;height:96px;border-radius:50%;object-fit:cover;background:#E6EDFC;color:#2B4A9E;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:600}
+</style>
+</head>
+<body>
+<header class="top">
+<a class="logo" href="#" id="home">CHARGERCO</a>
+<div id="who" class="hide" style="display:flex;align-items:center;gap:8px"><button class="me" id="goProfile" title="Mis datos"><span id="avSmall" class="av"></span><span id="uname" class="small"></span></button><button class="btn ghost" id="out">Salir</button></div>
+</header>
+
+<!-- Ingreso / registro -->
+<section id="vAuth" class="auth card hide">
+<h1 id="aTitle">Ingresar</h1>
+<p class="muted" style="margin:0">Una sola cuenta para tu negocio de carga y para cargar tu carro.</p>
+<div class="tabs"><button class="btn blue" id="tIn">Ingresar</button><button class="btn ghost" id="tUp">Crear cuenta</button></div>
+<form id="fAuth" style="display:flex;flex-direction:column;gap:12px">
+<div id="upFields" class="hide" style="display:flex;flex-direction:column;gap:12px">
+<label>Nombre<input name="firstName" autocomplete="given-name"></label>
+<label>Apellido<input name="lastName" autocomplete="family-name"></label>
+<label>Celular<input name="phone" type="tel" autocomplete="tel"></label>
+</div>
+<label>Correo<input name="email" type="email" required autocomplete="email"></label>
+<label>Contraseña<input name="password" type="password" required minlength="8" autocomplete="current-password"></label>
+<div id="aMsg" class="msg e hide"></div>
+<button class="btn blue" id="aBtn" type="submit">Ingresar</button>
+</form>
+</section>
+
+<!-- Elegir -->
+<main id="vHome" class="main hide">
+<div><p class="small muted" style="margin:0">Una sola cuenta para todo</p><h1 id="hello">Hola</h1></div>
+<div class="choose">
+<button class="pick" id="goDriver"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#3E6AE1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><path d="M13 7 10 12h4l-3 5"/></svg><b>Cargar mi carro</b><span class="muted">Encuentra puntos de carga cerca, mira si están libres y cuánto cuestan.</span></button>
+<button class="pick" id="goOwner"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#3E6AE1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M13 9l-2 4h3l-2 4"/></svg><b>Mi negocio de carga</b><span class="muted">Tus cargadores, precios, ventas y pagos.</span></button>
+</div>
+</main>
+
+<!-- Conductor -->
+<main id="vDriver" class="main hide">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px"><div><p class="small muted" style="margin:0">Cargar mi carro</p><h1>Puntos de carga cerca</h1></div><button class="btn ghost" id="locate">Usar mi ubicación</button></div>
+<div id="map" aria-label="Mapa de puntos de carga"></div>
+<section class="card"><h2 id="spotsTitle">Puntos de carga</h2><div id="spots"></div></section>
+</main>
+
+<!-- Activar negocio -->
+<section id="vHost" class="auth card hide">
+<h1>Activa tu negocio de carga</h1>
+<p class="muted" style="margin:0">Tu cuenta ya sirve para cargar tu carro. Si tienes cargadores, activa el panel para publicarlos, ponerles precio y ver tus ingresos.</p>
+<button class="btn blue" id="becomeHost">Activar mi negocio de carga</button>
+</section>
+
+<!-- Mis datos -->
+<main id="vProfile" class="main hide" style="max-width:820px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h1>Mis datos</h1><button class="btn ghost" id="backPanel">← Volver</button></div>
+<section class="card" style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+<div id="avBig" class="bigav"></div>
+<div><b id="pName" style="font-size:18px"></b><div class="small muted" id="pEmail"></div>
+<label class="btn ghost" style="display:inline-flex;flex-direction:row;align-items:center;margin-top:10px;color:#171A20;cursor:pointer">Cambiar foto<input type="file" id="photo" accept="image/jpeg,image/png,image/webp" style="display:none"></label>
+<div class="small muted">JPG, PNG o WEBP de máximo 2 MB</div></div>
+</section>
+<form id="fProfile" class="card" style="display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0">Datos personales</h2>
+<div class="grid2">
+<label>Nombres<input name="firstName" required></label>
+<label>Apellidos<input name="lastName" required></label>
+<label>Celular<input name="phone" type="tel"></label>
+<label>Fecha de nacimiento<input name="birthDate" type="date"></label>
+</div>
+<h2 style="margin:8px 0 0">Identificación</h2>
+<div class="grid2">
+<label>Soy<select name="personType"><option value="natural">Persona natural</option><option value="empresa">Empresa</option></select></label>
+<label>Tipo de documento<select name="documentType"><option value="">Selecciona</option><option value="CC">Cédula de ciudadanía</option><option value="CE">Cédula de extranjería</option><option value="PP">Pasaporte</option><option value="NIT">NIT</option></select></label>
+<label>Número de documento<input name="documentNumber"></label>
+<label id="compWrap">Razón social<input name="companyName"></label>
+</div>
+<h2 style="margin:8px 0 0">Dirección</h2>
+<div class="grid2">
+<label>Dirección<input name="address"></label>
+<label>Ciudad<input name="city"></label>
+</div>
+<p class="small muted" style="margin:0">Tu documento lo usamos solo para facturar y girarte tus pagos. Solo tú puedes verlo.</p>
+<div id="pMsg" class="msg hide"></div>
+<div><button class="btn blue" type="submit">Guardar cambios</button></div>
+</form>
+<form id="fPass" class="card" style="display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0">Cambiar contraseña</h2>
+<div class="grid2">
+<label>Contraseña actual<input name="currentPassword" type="password" required autocomplete="current-password"></label>
+<label>Nueva contraseña<input name="newPassword" type="password" required minlength="8" autocomplete="new-password"></label>
+</div>
+<div id="wMsg" class="msg hide"></div>
+<div><button class="btn ghost" type="submit">Cambiar contraseña</button></div>
+</form>
+</main>
+
+<!-- Panel -->
+<main id="vPanel" class="main hide">
+<div><p class="small muted" style="margin:0" id="period"></p><h1>Mi negocio de carga</h1></div>
+<section class="kpis">
+<div class="card"><span class="muted small">Tus ingresos del mes</span><b id="kEarn">—</b><span class="small muted">después de la comisión</span></div>
+<div class="card"><span class="muted small">Ventas del mes</span><b id="kSales">—</b></div>
+<div class="card"><span class="muted small">Energía vendida</span><b id="kKwh">—</b></div>
+<div class="card"><span class="muted small">Cargas del mes</span><b id="kCount">—</b></div>
+</section>
+
+<section class="card">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px"><h2 style="margin:0">Mis cargadores</h2><button class="btn ghost" id="openClaim">+ Agregar cargador</button></div>
+<form id="fClaim" class="hide" style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-top:16px;padding:16px;background:#F7F7F8;border-radius:10px">
+<label class="grow">ID del cargador (OCPP)<input name="ocppIdentity" required placeholder="Ej: SIM-CHARGER-001"></label>
+<label class="grow">Número de serie (etiqueta)<input name="serialNumber" required></label>
+<button class="btn blue" type="submit">Agregar</button>
+<p class="small muted" style="flex-basis:100%;margin:0">Primero configura tu cargador para que se conecte a ChargerCo. Cuando aparezca en línea, agrégalo aquí.</p>
+</form>
+<div id="cMsg" class="msg hide" style="margin-top:12px"></div>
+<div id="chargers" style="margin-top:8px"></div>
+<form id="fLoc" class="hide" style="display:flex;flex-direction:column;gap:12px;margin-top:12px;padding:16px;background:#F7F7F8;border-radius:10px">
+<b id="locTitle">Ubicar cargador</b>
+<div class="grid2"><label>Nombre del lugar<input name="name" required placeholder="Ej: Conjunto Altos · Visitantes"></label><label>Dirección<input name="address" required></label><label>Ciudad<input name="city" value="Bogotá"></label></div>
+<p class="small muted" style="margin:0">Haz clic en el mapa donde está el cargador, o usa tu ubicación si estás ahí.</p>
+<div id="locMap"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn blue" type="submit">Guardar ubicación</button><button class="btn ghost" type="button" id="locHere">Estoy en el cargador</button><button class="btn ghost" type="button" id="locCancel">Cancelar</button></div>
+</form>
+</section>
+
+<section class="card">
+<h2>Últimas cargas</h2>
+<div class="scroll"><table class="tbl"><thead><tr><th>Cuándo</th><th>Cargador</th><th>Energía</th><th class="r">Cobrado</th><th class="r">Comisión</th><th class="r">Para ti</th></tr></thead><tbody id="sessions"></tbody></table></div>
+</section>
+</main>
+
+<script>
+var API='/api';
+var S={get a(){return localStorage.getItem('cc_at')},get r(){return localStorage.getItem('cc_rt')}};
+function save(d){localStorage.setItem('cc_at',d.accessToken);localStorage.setItem('cc_rt',d.refreshToken)}
+function clear(){localStorage.removeItem('cc_at');localStorage.removeItem('cc_rt')}
+var $=function(id){return document.getElementById(id)};
+function show(v){['vAuth','vHost','vPanel','vProfile','vHome','vDriver'].forEach(function(x){$(x).classList.toggle('hide',x!==v)});$('who').classList.toggle('hide',v==='vAuth')}
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+var cop=function(c){return '$'+Math.round((c||0)/100).toLocaleString('es-CO')};
+
+async function call(path,opt,retry){
+  opt=opt||{};opt.headers=Object.assign({'Content-Type':'application/json'},opt.headers||{});
+  if(S.a)opt.headers.Authorization='Bearer '+S.a;
+  var r=await fetch(API+path,opt);
+  if(r.status===401&&S.r&&retry!==false){
+    var rr=await fetch(API+'/auth/refresh',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({refreshToken:S.r})});
+    if(rr.ok){save(await rr.json());return call(path,opt,false)}
+    clear();show('vAuth');throw new Error('Tu sesión terminó, ingresa de nuevo');
+  }
+  var j=await r.json().catch(function(){return{}});
+  if(!r.ok)throw new Error(Array.isArray(j.message)?j.message[0]:(j.message||'Algo salió mal'));
+  return j;
+}
+
+// Ingreso / registro
+var mode='in';
+function setMode(m){mode=m;$('upFields').classList.toggle('hide',m!=='up');$('tIn').className='btn '+(m==='in'?'blue':'ghost');$('tUp').className='btn '+(m==='up'?'blue':'ghost');
+$('aTitle').textContent=m==='in'?'Ingresar':'Crear cuenta';$('aBtn').textContent=m==='in'?'Ingresar':'Crear cuenta';$('aMsg').classList.add('hide')}
+$('tIn').onclick=function(){setMode('in')};$('tUp').onclick=function(){setMode('up')};
+$('fAuth').onsubmit=async function(e){e.preventDefault();var d=Object.fromEntries(new FormData(this));$('aBtn').disabled=true;
+try{var body=mode==='in'?{email:d.email,password:d.password}:{email:d.email,password:d.password,firstName:d.firstName,lastName:d.lastName,phone:d.phone||undefined};
+if(mode==='up'&&(!d.firstName||!d.lastName))throw new Error('Escribe tu nombre y apellido');
+var res=await call('/auth/'+(mode==='in'?'login':'register'),{method:'POST',body:JSON.stringify(body)},false);save(res);route(res.user)}
+catch(err){$('aMsg').textContent=err.message;$('aMsg').classList.remove('hide')}finally{$('aBtn').disabled=false}};
+$('out').onclick=async function(){try{await call('/auth/logout',{method:'POST'})}catch(e){}clear();show('vAuth')};
+$('becomeHost').onclick=async function(){var res=await call('/auth/become-host',{method:'POST'});save(res);paintMe(res.user);goOwner()};
+
+var ME=null;
+function avatar(el,u){var i=(u.firstName||'?')[0]+(u.lastName||'')[0];el.innerHTML=u.avatarUrl?'<img src="'+esc(u.avatarUrl)+'" alt="" class="'+el.className+'" style="display:block">':esc(i.toUpperCase())}
+function paintMe(u){ME=u;$('uname').textContent=u.firstName+' '+u.lastName;avatar($('avSmall'),u)}
+function route(u){paintMe(u);$('hello').textContent='Hola, '+u.firstName;show('vHome')}
+function goOwner(){if(!ME.isHost)return show('vHost');show('vPanel');load()}
+$('goOwner').onclick=goOwner;$('goDriver').onclick=openDriver;
+$('home').onclick=function(e){e.preventDefault();if(ME)show('vHome')};
+var BOG=[4.6533,-74.0836],map=null,layer=null,me=null;
+function openDriver(){show('vDriver');if(!map){map=L.map('map').setView(BOG,12);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);layer=L.layerGroup().addTo(map)}
+setTimeout(function(){map.invalidateSize()},50);loadSpots()}
+$('locate').onclick=function(){if(!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(function(p){me=[p.coords.latitude,p.coords.longitude];map.setView(me,14);loadSpots()},function(){alert('No pudimos leer tu ubicación. Revisa los permisos del navegador.')})};
+async function loadSpots(){var q=me?'?lat='+me[0]+'&lng='+me[1]+'&radiusKm=50':'';var list=await call('/map/chargers'+q);layer.clearLayers();
+if(me)L.circleMarker(me,{radius:8,color:'#fff',weight:3,fillColor:'#3E6AE1',fillOpacity:1}).addTo(layer).bindPopup('Estás aquí');
+$('spotsTitle').textContent=list.length?(list.length+' punto'+(list.length>1?'s':'')+' de carga'):'Puntos de carga';
+$('spots').innerHTML=list.length?list.map(function(x){var s=ST[x.status]||[x.status,'off'];var go='https://www.google.com/maps/dir/?api=1&destination='+x.latitude+','+x.longitude;
+L.circleMarker([x.latitude,x.longitude],{radius:10,color:'#fff',weight:2,fillColor:x.status==='available'?'#1F7A4D':(x.status==='offline'||x.status==='faulted'?'#8A8D91':'#3E6AE1'),fillOpacity:1}).addTo(layer)
+.bindPopup('<b>'+esc(x.name)+'</b><br>'+esc(x.address)+'<br>'+s[0]+' · '+cop(x.pricePerKwh)+'/kWh<br><a href="'+go+'" target="_blank" rel="noopener">Cómo llegar</a>');
+return '<div class="spot"><div class="grow"><b>'+esc(x.name)+'</b><div class="small muted">'+esc(x.address)+(x.city?', '+esc(x.city):'')+(x.distanceKm!=null?' · a '+x.distanceKm.toLocaleString('es-CO')+' km':'')+'</div></div><span class="badge '+s[1]+'">'+s[0]+'</span><span style="min-width:110px;text-align:right">'+cop(x.pricePerKwh)+'/kWh</span><a class="btn ghost" style="display:inline-flex;align-items:center;text-decoration:none;color:#171A20" href="'+go+'" target="_blank" rel="noopener">Cómo llegar</a></div>'}).join('')
+:'<p class="muted">Todavía no hay puntos de carga publicados en esta zona. Muy pronto los verás aquí.</p>'}
+function openProfile(){var u=ME;show('vProfile');avatar($('avBig'),u);$('pName').textContent=u.firstName+' '+u.lastName;$('pEmail').textContent=u.email;
+var f=$('fProfile');['firstName','lastName','phone','birthDate','personType','documentType','documentNumber','companyName','address','city'].forEach(function(k){f.elements[k].value=u[k]||(k==='personType'?'natural':'')});togComp()}
+function togComp(){$('compWrap').classList.toggle('hide',$('fProfile').elements.personType.value!=='empresa')}
+function msg(id,t,k){var n=$(id);n.textContent=t;n.className='msg '+k}
+$('goProfile').onclick=openProfile;
+$('backPanel').onclick=function(){show('vHome')};
+$('fProfile').elements.personType.onchange=togComp;
+$('fProfile').onsubmit=async function(e){e.preventDefault();var d=Object.fromEntries(new FormData(this));if(d.personType!=='empresa')d.companyName='';
+try{var u=await call('/auth/me',{method:'PATCH',body:JSON.stringify(d)});paintMe(u);openProfile();msg('pMsg','Datos guardados','s')}catch(err){msg('pMsg',err.message,'e')}};
+$('fPass').onsubmit=async function(e){e.preventDefault();var d=Object.fromEntries(new FormData(this));
+try{var r=await call('/auth/me/password',{method:'POST',body:JSON.stringify(d)});save(r);this.reset();msg('wMsg','Contraseña actualizada','s')}catch(err){msg('wMsg',err.message,'e')}};
+$('photo').onchange=async function(){var f=this.files[0];if(!f)return;if(f.size>2097152){msg('pMsg','La foto debe pesar menos de 2 MB','e');return}
+var fd=new FormData();fd.append('photo',f);
+try{var r=await fetch(API+'/auth/me/avatar',{method:'POST',headers:{Authorization:'Bearer '+S.a},body:fd});var j=await r.json();if(!r.ok)throw new Error(j.message||'No se pudo subir la foto');paintMe(j);openProfile();msg('pMsg','Foto actualizada','s')}
+catch(err){msg('pMsg',err.message,'e')}this.value=''};
+
+// Panel
+var ST={available:['Disponible','ok'],charging:['Cargando','busy'],preparing:['Preparando','busy'],finishing:['Terminando','busy'],
+suspended_ev:['En pausa','busy'],suspended_evse:['En pausa','busy'],reserved:['Reservado','busy'],faulted:['Con falla','bad'],unavailable:['No disponible','bad'],offline:['Sin conexión','off']};
+async function load(){
+  var now=new Date();$('period').textContent=now.toLocaleDateString('es-CO',{month:'long',year:'numeric'});
+  var cs=await call('/owner/chargers');
+  $('chargers').innerHTML=cs.length?cs.map(function(c){var s=ST[c.status]||[c.status,'off'];return '<div class="row"><div class="grow"><b>'+esc(c.ocppIdentity)+'</b><div class="small muted">'+esc(c.manufacturer)+' · '+esc(c.model)+'</div></div>'+
+  '<span class="badge '+s[1]+'">'+s[0]+'</span><div class="price"><label class="small" style="flex-direction:row;align-items:center;gap:6px">$/kWh<input type="number" min="0" step="50" value="'+Math.round(c.pricePerKwh/100)+'" data-id="'+esc(c.id)+'" aria-label="Precio por kWh de '+esc(c.ocppIdentity)+'"></label><button class="btn ghost" data-save="'+esc(c.id)+'">Guardar</button></div><div style="flex-basis:100%" class="small muted">'+(c.location?'📍 '+esc(c.location.name)+' · '+esc(c.location.address):'Sin ubicación: los conductores aún no lo ven en el mapa')+' · <a href="#" data-loc="'+esc(c.id)+'">'+(c.location?'Cambiar ubicación':'Ubicar en el mapa')+'</a></div></div>'}).join('')
+  :'<p class="muted">Aún no tienes cargadores. Usa “Agregar cargador”.</p>';
+  document.querySelectorAll('[data-save]').forEach(function(b){b.onclick=async function(){var id=b.dataset.save,v=document.querySelector('input[data-id="'+id+'"]').value;
+    try{await call('/owner/chargers/'+id+'/price',{method:'PATCH',body:JSON.stringify({pricePerKwh:Math.round(Number(v)*100)})});note('Precio guardado','s')}catch(e){note(e.message,'e')}}});
+  CS=cs;document.querySelectorAll('[data-loc]').forEach(function(a){a.onclick=function(e){e.preventDefault();editLoc(a.dataset.loc)}});
+  var ss=await call('/owner/sessions?limit=200');var m=now.getMonth(),y=now.getFullYear(),k={e:0,s:0,w:0,n:0};
+  ss.items.forEach(function(x){var d=new Date(x.startTime);if(d.getMonth()===m&&d.getFullYear()===y&&x.status==='completed'){k.e+=x.ownerEarnings;k.s+=x.totalCost;k.w+=x.energyKwh;k.n++}});
+  $('kEarn').textContent=cop(k.e);$('kSales').textContent=cop(k.s);$('kKwh').textContent=k.w.toLocaleString('es-CO',{maximumFractionDigits:1})+' kWh';$('kCount').textContent=k.n;
+  $('sessions').innerHTML=ss.items.slice(0,20).map(function(x){return '<tr><td>'+new Date(x.startTime).toLocaleString('es-CO',{dateStyle:'medium',timeStyle:'short'})+'</td><td>'+esc(x.charger.ocppIdentity)+'</td><td>'+x.energyKwh.toLocaleString('es-CO')+' kWh</td><td class="r">'+cop(x.totalCost)+'</td><td class="r">'+cop(x.commission)+'</td><td class="r"><b>'+cop(x.ownerEarnings)+'</b></td></tr>'}).join('')||'<tr><td colspan="6" class="muted">Todavía no hay cargas.</td></tr>';
+}
+var CS=[],locMap=null,pin=null,locId=null;
+function editLoc(id){locId=id;var c=CS.find(function(x){return x.id===id}),f=$('fLoc');f.classList.remove('hide');$('locTitle').textContent='Ubicar '+c.ocppIdentity;
+var l=c.location;f.elements.name.value=l?l.name:'';f.elements.address.value=l?l.address:'';f.elements.city.value=l&&l.city?l.city:'Bogotá';
+if(!locMap){locMap=L.map('locMap').setView(BOG,12);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(locMap);locMap.on('click',function(e){setPin(e.latlng.lat,e.latlng.lng)})}
+setTimeout(function(){locMap.invalidateSize()},50);if(l){setPin(l.latitude,l.longitude);locMap.setView([l.latitude,l.longitude],16)}else if(pin){locMap.removeLayer(pin);pin=null}
+f.scrollIntoView({behavior:'smooth',block:'center'})}
+function setPin(a,b){if(pin)pin.setLatLng([a,b]);else pin=L.marker([a,b]).addTo(locMap)}
+$('locHere').onclick=function(){navigator.geolocation&&navigator.geolocation.getCurrentPosition(function(p){setPin(p.coords.latitude,p.coords.longitude);locMap.setView([p.coords.latitude,p.coords.longitude],17)})};
+$('locCancel').onclick=function(){$('fLoc').classList.add('hide')};
+$('fLoc').onsubmit=async function(e){e.preventDefault();if(!pin){note('Marca el punto en el mapa','e');return}var d=Object.fromEntries(new FormData(this)),p=pin.getLatLng();
+try{await call('/owner/chargers/'+locId+'/location',{method:'PATCH',body:JSON.stringify({name:d.name,address:d.address,city:d.city,latitude:p.lat,longitude:p.lng})});this.classList.add('hide');note('Ubicación guardada: ya aparece en el mapa de conductores','s');load()}catch(err){note(err.message,'e')}};
+function note(t,k){var n=$('cMsg');n.textContent=t;n.className='msg '+k;setTimeout(function(){n.classList.add('hide')},4000)}
+$('openClaim').onclick=function(){$('fClaim').classList.toggle('hide')};
+$('fClaim').onsubmit=async function(e){e.preventDefault();var d=Object.fromEntries(new FormData(this));
+try{await call('/owner/chargers/claim',{method:'POST',body:JSON.stringify(d)});this.reset();this.classList.add('hide');note('Cargador agregado a tu cuenta','s');load()}catch(err){note(err.message,'e')}};
+
+// Inicio
+(async function(){if(!S.a)return show('vAuth');try{route(await call('/auth/me'))}catch(e){show('vAuth')}})();
+setInterval(function(){if(!$('vPanel').classList.contains('hide'))load().catch(function(){})},30000);
+</script>
+</body>
+</html>

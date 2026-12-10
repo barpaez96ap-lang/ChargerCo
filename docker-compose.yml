@@ -1,0 +1,35 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: chargeco
+      POSTGRES_PASSWORD: chargeco_dev_2026
+      POSTGRES_DB: chargeco
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - '6379:6379'
+
+  api:
+    build: .
+    ports:
+      - '3000:3000'
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: chargeco
+      DB_PASS: chargeco_dev_2026
+      DB_NAME: chargeco
+      JWT_SECRET: chargeco_jwt_secret_dev_2026
+    depends_on:
+      - postgres
+      - redis
+
+volumes:
+  pgdata:
