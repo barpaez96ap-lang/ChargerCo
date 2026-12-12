@@ -3,57 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ChargerCo — Mi negocio de carga</title>
+<title>ChargerCo — Energía que te mueve</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2715%27 fill=%27%230B1F3A%27/%3E%3Cpath d=%27M46.1 17.9A20 20 0 1 0 46.1 46.1%27 fill=%27none%27 stroke=%27%23C6F432%27 stroke-width=%277%27 stroke-linecap=%27round%27/%3E%3Cpath d=%27M35 17L24 34h7l-2 13 11-17h-7l2-13z%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0B1F3A">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
 <script src="/vendor/leaflet/leaflet.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:#171A20;background:#F7F7F8}
-a{color:#3E6AE1}button,input{font:inherit}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0B1F3A;background:#F4F6F8}
+a{color:#1E4FD8}button,input{font:inherit}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 28px;background:#fff;border-bottom:1px solid #eee;position:sticky;top:0;z-index:5}
-.logo{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:20px;letter-spacing:.3em;text-decoration:none;color:#171A20}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;letter-spacing:-.01em;text-decoration:none;color:#0B1F3A}.logo span{color:#1E4FD8}
+.top{background:#0B1F3A!important;border-bottom:0!important}.top .logo{color:#fff}.top .logo span{color:#C6F432}.top #uname{color:#E6EDF5}.top .ghost{background:rgba(255,255,255,.1);color:#fff}.top .me:hover{background:rgba(255,255,255,.08)}
+h1{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-.02em}
 .main{max-width:1180px;margin:0 auto;padding:32px 24px;display:flex;flex-direction:column;gap:24px}
 h1{margin:0;font-size:30px;font-weight:600}h2{margin:0 0 14px;font-size:18px;font-weight:600}
-.muted{color:#5C5E62}.small{font-size:13px}
+.muted{color:#4A5568}.small{font-size:13px}
 .card{background:#fff;border:1px solid #ECECEE;border-radius:14px;padding:22px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
 .kpis b{display:block;margin-top:6px;font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:600}
 .btn{height:44px;padding:0 18px;border-radius:6px;border:0;font-weight:600;font-size:14px;cursor:pointer}
-.blue{background:#3E6AE1;color:#fff}.blue:hover{background:#3457B1}.ghost{background:#F2F2F4;color:#171A20}
+.blue{background:#1E4FD8;color:#fff}.blue:hover{background:#1740B0}.ghost{background:#F2F2F4;color:#0B1F3A}
 .btn:disabled{opacity:.6;cursor:default}
-label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#5C5E62}
-input{height:46px;padding:0 12px;border:0;border-radius:6px;background:#F2F2F4;font-size:16px;color:#171A20}
-input:focus{outline:2px solid #3E6AE1}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#4A5568}
+input{height:46px;padding:0 12px;border:0;border-radius:6px;background:#F2F2F4;font-size:16px;color:#0B1F3A}
+input:focus{outline:2px solid #1E4FD8}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:14px 0;border-top:1px solid #F0F0F2}
 .row:first-of-type{border-top:0}
 .grow{flex:1 1 220px;min-width:0}
 .badge{display:inline-block;padding:5px 10px;border-radius:999px;font-size:13px;font-weight:600}
-.ok{background:#E7F5EC;color:#14613B}.busy{background:#E6EDFC;color:#2B4A9E}.bad{background:#FDECEA;color:#9B2C1F}.off{background:#F0F0F2;color:#4A4C50}
+.ok{background:#E7F5EC;color:#14613B}.busy{background:#E3EAFB;color:#173FB0}.bad{background:#FDECEA;color:#9B2C1F}.off{background:#F0F0F2;color:#4A4C50}
 .price{display:flex;align-items:center;gap:8px}.price input{width:120px;height:40px}
 .tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
-.tbl th{text-align:left;font-weight:500;color:#5C5E62;padding:8px 6px;font-size:13px}.tbl td{padding:12px 6px;border-top:1px solid #F0F0F2}
+.tbl th{text-align:left;font-weight:500;color:#4A5568;padding:8px 6px;font-size:13px}.tbl td{padding:12px 6px;border-top:1px solid #F0F0F2}
 .r{text-align:right}.scroll{overflow-x:auto}
 .auth{max-width:420px;margin:64px auto;display:flex;flex-direction:column;gap:14px}
 .tabs{display:flex;gap:6px}.tabs button{flex:1}
 .msg{padding:10px 12px;border-radius:8px;font-size:14px}.msg.e{background:#FDECEA;color:#9B2C1F}.msg.s{background:#E7F5EC;color:#14613B}
 .hide{display:none!important}
 .choose{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.pick{display:block;text-align:left;background:#fff;border:1px solid #ECECEE;border-radius:16px;padding:28px;cursor:pointer;font:inherit;color:#171A20}
-.pick:hover{border-color:#3E6AE1;box-shadow:0 4px 18px rgba(62,106,225,.12)}
+.pick{display:block;text-align:left;background:#fff;border:1px solid #ECECEE;border-radius:16px;padding:28px;cursor:pointer;font:inherit;color:#0B1F3A}
+.pick:hover{border-color:#1E4FD8;box-shadow:0 4px 18px rgba(62,106,225,.12)}
 .pick b{display:block;font-size:22px;margin:14px 0 6px}
 #map{height:460px;border-radius:14px;z-index:0}#locMap{height:280px;border-radius:10px;z-index:0}
 .spot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 0;border-top:1px solid #F0F0F2}.spot:first-child{border-top:0}
-.av{width:36px;height:36px;border-radius:50%;object-fit:cover;background:#E6EDFC;color:#2B4A9E;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
+.av{width:36px;height:36px;border-radius:50%;object-fit:cover;background:#E3EAFB;color:#173FB0;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
 .me{display:flex;align-items:center;gap:10px;background:none;border:0;cursor:pointer;padding:4px 8px;border-radius:8px}.me:hover{background:#F2F2F4}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-select{height:46px;padding:0 10px;border:0;border-radius:6px;background:#F2F2F4;font:inherit;font-size:16px;color:#171A20}
-.bigav{width:96px;height:96px;border-radius:50%;object-fit:cover;background:#E6EDFC;color:#2B4A9E;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:600}
+select{height:46px;padding:0 10px;border:0;border-radius:6px;background:#F2F2F4;font:inherit;font-size:16px;color:#0B1F3A}
+.bigav{width:96px;height:96px;border-radius:50%;object-fit:cover;background:#E3EAFB;color:#173FB0;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:600}
 </style>
 </head>
 <body>
 <header class="top">
-<a class="logo" href="#" id="home">CHARGERCO</a>
+<a class="logo" href="#" id="home" aria-label="ChargerCo inicio"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><path d="M46.1 17.9A20 20 0 1 0 46.1 46.1" fill="none" stroke="#C6F432" stroke-width="7" stroke-linecap="round"/><path d="M35 17L24 34h7l-2 13 11-17h-7l2-13z" fill="#FFFFFF"/></svg><b>CHARGER<span>CO</span></b></a>
 <div id="who" class="hide" style="display:flex;align-items:center;gap:8px"><button class="me" id="goProfile" title="Mis datos"><span id="avSmall" class="av"></span><span id="uname" class="small"></span></button><button class="btn ghost" id="out">Salir</button></div>
 </header>
 
@@ -77,10 +81,10 @@ select{height:46px;padding:0 10px;border:0;border-radius:6px;background:#F2F2F4;
 
 <!-- Elegir -->
 <main id="vHome" class="main hide">
-<div><p class="small muted" style="margin:0">Una sola cuenta para todo</p><h1 id="hello">Hola</h1></div>
+<div><p class="small" style="margin:0;letter-spacing:.2em;text-transform:uppercase;color:#1E4FD8;font-weight:600">Energía que te mueve</p><h1 id="hello">Hola</h1></div>
 <div class="choose">
-<button class="pick" id="goDriver"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#3E6AE1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><path d="M13 7 10 12h4l-3 5"/></svg><b>Cargar mi carro</b><span class="muted">Encuentra puntos de carga cerca, mira si están libres y cuánto cuestan.</span></button>
-<button class="pick" id="goOwner"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#3E6AE1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M13 9l-2 4h3l-2 4"/></svg><b>Mi negocio de carga</b><span class="muted">Tus cargadores, precios, ventas y pagos.</span></button>
+<button class="pick" id="goDriver"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#1E4FD8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><path d="M13 7 10 12h4l-3 5"/></svg><b>Cargar mi carro</b><span class="muted">Encuentra puntos de carga cerca, mira si están libres y cuánto cuestan.</span></button>
+<button class="pick" id="goOwner"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#1E4FD8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M13 9l-2 4h3l-2 4"/></svg><b>Mi negocio de carga</b><span class="muted">Tus cargadores, precios, ventas y pagos.</span></button>
 </div>
 </main>
 
@@ -104,7 +108,7 @@ select{height:46px;padding:0 10px;border:0;border-radius:6px;background:#F2F2F4;
 <section class="card" style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
 <div id="avBig" class="bigav"></div>
 <div><b id="pName" style="font-size:18px"></b><div class="small muted" id="pEmail"></div>
-<label class="btn ghost" style="display:inline-flex;flex-direction:row;align-items:center;margin-top:10px;color:#171A20;cursor:pointer">Cambiar foto<input type="file" id="photo" accept="image/jpeg,image/png,image/webp" style="display:none"></label>
+<label class="btn ghost" style="display:inline-flex;flex-direction:row;align-items:center;margin-top:10px;color:#0B1F3A;cursor:pointer">Cambiar foto<input type="file" id="photo" accept="image/jpeg,image/png,image/webp" style="display:none"></label>
 <div class="small muted">JPG, PNG o WEBP de máximo 2 MB</div></div>
 </section>
 <form id="fProfile" class="card" style="display:flex;flex-direction:column;gap:14px">
@@ -154,7 +158,7 @@ select{height:46px;padding:0 10px;border:0;border-radius:6px;background:#F2F2F4;
 
 <section class="card">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px"><h2 style="margin:0">Mis cargadores</h2><button class="btn ghost" id="openClaim">+ Agregar cargador</button></div>
-<form id="fClaim" class="hide" style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-top:16px;padding:16px;background:#F7F7F8;border-radius:10px">
+<form id="fClaim" class="hide" style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-top:16px;padding:16px;background:#F4F6F8;border-radius:10px">
 <label class="grow">ID del cargador (OCPP)<input name="ocppIdentity" required placeholder="Ej: SIM-CHARGER-001"></label>
 <label class="grow">Número de serie (etiqueta)<input name="serialNumber" required></label>
 <button class="btn blue" type="submit">Agregar</button>
@@ -162,7 +166,7 @@ select{height:46px;padding:0 10px;border:0;border-radius:6px;background:#F2F2F4;
 </form>
 <div id="cMsg" class="msg hide" style="margin-top:12px"></div>
 <div id="chargers" style="margin-top:8px"></div>
-<form id="fLoc" class="hide" style="display:flex;flex-direction:column;gap:12px;margin-top:12px;padding:16px;background:#F7F7F8;border-radius:10px">
+<form id="fLoc" class="hide" style="display:flex;flex-direction:column;gap:12px;margin-top:12px;padding:16px;background:#F4F6F8;border-radius:10px">
 <b id="locTitle">Ubicar cargador</b>
 <div class="grid2"><label>Nombre del lugar<input name="name" required placeholder="Ej: Conjunto Altos · Visitantes"></label><label>Dirección<input name="address" required></label><label>Ciudad<input name="city" value="Bogotá"></label></div>
 <p class="small muted" style="margin:0">Haz clic en el mapa donde está el cargador, o usa tu ubicación si estás ahí.</p>
@@ -226,12 +230,12 @@ function openDriver(){show('vDriver');if(!map){map=L.map('map').setView(BOG,12);
 setTimeout(function(){map.invalidateSize()},50);loadSpots()}
 $('locate').onclick=function(){if(!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(function(p){me=[p.coords.latitude,p.coords.longitude];map.setView(me,14);loadSpots()},function(){alert('No pudimos leer tu ubicación. Revisa los permisos del navegador.')})};
 async function loadSpots(){var q=me?'?lat='+me[0]+'&lng='+me[1]+'&radiusKm=50':'';var list=await call('/map/chargers'+q);layer.clearLayers();
-if(me)L.circleMarker(me,{radius:8,color:'#fff',weight:3,fillColor:'#3E6AE1',fillOpacity:1}).addTo(layer).bindPopup('Estás aquí');
+if(me)L.circleMarker(me,{radius:8,color:'#fff',weight:3,fillColor:'#1E4FD8',fillOpacity:1}).addTo(layer).bindPopup('Estás aquí');
 $('spotsTitle').textContent=list.length?(list.length+' punto'+(list.length>1?'s':'')+' de carga'):'Puntos de carga';
 $('spots').innerHTML=list.length?list.map(function(x){var s=ST[x.status]||[x.status,'off'];var go='https://www.google.com/maps/dir/?api=1&destination='+x.latitude+','+x.longitude;
-L.circleMarker([x.latitude,x.longitude],{radius:10,color:'#fff',weight:2,fillColor:x.status==='available'?'#1F7A4D':(x.status==='offline'||x.status==='faulted'?'#8A8D91':'#3E6AE1'),fillOpacity:1}).addTo(layer)
+L.circleMarker([x.latitude,x.longitude],{radius:10,color:'#fff',weight:2,fillColor:x.status==='available'?'#1F7A4D':(x.status==='offline'||x.status==='faulted'?'#8A8D91':'#1E4FD8'),fillOpacity:1}).addTo(layer)
 .bindPopup('<b>'+esc(x.name)+'</b><br>'+esc(x.address)+'<br>'+s[0]+' · '+cop(x.pricePerKwh)+'/kWh<br><a href="'+go+'" target="_blank" rel="noopener">Cómo llegar</a>');
-return '<div class="spot"><div class="grow"><b>'+esc(x.name)+'</b><div class="small muted">'+esc(x.address)+(x.city?', '+esc(x.city):'')+(x.distanceKm!=null?' · a '+x.distanceKm.toLocaleString('es-CO')+' km':'')+'</div></div><span class="badge '+s[1]+'">'+s[0]+'</span><span style="min-width:110px;text-align:right">'+cop(x.pricePerKwh)+'/kWh</span><a class="btn ghost" style="display:inline-flex;align-items:center;text-decoration:none;color:#171A20" href="'+go+'" target="_blank" rel="noopener">Cómo llegar</a></div>'}).join('')
+return '<div class="spot"><div class="grow"><b>'+esc(x.name)+'</b><div class="small muted">'+esc(x.address)+(x.city?', '+esc(x.city):'')+(x.distanceKm!=null?' · a '+x.distanceKm.toLocaleString('es-CO')+' km':'')+'</div></div><span class="badge '+s[1]+'">'+s[0]+'</span><span style="min-width:110px;text-align:right">'+cop(x.pricePerKwh)+'/kWh</span><a class="btn ghost" style="display:inline-flex;align-items:center;text-decoration:none;color:#0B1F3A" href="'+go+'" target="_blank" rel="noopener">Cómo llegar</a></div>'}).join('')
 :'<p class="muted">Todavía no hay puntos de carga publicados en esta zona. Muy pronto los verás aquí.</p>'}
 function openProfile(){var u=ME;show('vProfile');avatar($('avBig'),u);$('pName').textContent=u.firstName+' '+u.lastName;$('pEmail').textContent=u.email;
 var f=$('fProfile');['firstName','lastName','phone','birthDate','personType','documentType','documentNumber','companyName','address','city'].forEach(function(k){f.elements[k].value=u[k]||(k==='personType'?'natural':'')});togComp()}
